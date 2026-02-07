@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="note">
+    <p id="letter"></p>
+
+    <div id="buttons" class="hidden">
+      <button class="yes" onclick="yesAnswer()">opo gagalawin ko na ang baso</button>
+      <button class="no" onclick="noAnswer()">Ayaw ko pa baka ma ula ang tubig</button>
+    </div>
+
+    <p id="response"></p>
+  </div>
+
+  <!-- YES POPUP -->
+  <div id="yesPopup" class="popup hidden">
+    <img src="Neymar Jr.jfif">
+        <img src="🌹.jfif">
+        <img src="Snoop Dog.jfif">
+  </div>
+
+  <!-- NO POPUP -->
+  <div id="noPopup" class="popup hidden">
+    <img src="That one quiet kid in the back 🤫.jfif" class="shake">
+    <img src="Hallucination.jfif" class="shake">
+  </div>
+
+  <script> const text = [ "Hi.", "Terry France B. Borebor", "", "We’re still in the talking stage.", "Walang label, pero may laman. Panis kana naman sa banat ko na hali kay tiktok bebe aray mo pakak.", "jejemon", "The number 7 reminds me of you.", "So I was wondering", "Could we make it real, me and you?", "bakong jejemon uni ta Ingles an Ingles","galawin mo na baso beh, ginalaw ko na ha" ];
+
+    let line = 0;
+    let char = 0;
+    const speed = 45;
+    const letter = document.getElementById("letter");
+
+    function typeEffect() {
+      if (line < text.length) {
+        if (char < text[line].length) {
+          letter.innerHTML += text[line][char];
+          char++;
+          setTimeout(typeEffect, speed);
+        } else {
+          letter.innerHTML += "<br>";
+          line++;
+          char = 0;
+          setTimeout(typeEffect, 400);
+        }
+      } else {
+        document.getElementById("buttons").classList.remove("hidden");
+      }
+    }
+
+    function yesAnswer() {
+      document.getElementById("response").innerText = "Akin kana bebe pakak 💖";
+      document.getElementById("yesPopup").classList.remove("hidden");
+      confetti();
+      setTimeout(() => {
+        document.getElementById("yesPopup").classList.add("hidden");
+      }, 3000);
+    }
+
+    function noAnswer() {
+      document.getElementById("response").innerText = "Oky lang ako oo okay man lang pero whyyyyyy";
+      document.getElementById("noPopup").classList.remove("hidden");
+      setTimeout(() => {
+        document.getElementById("noPopup").classList.add("hidden");
+      }, 3000);
+    }
+
+    function confetti() {
+      for (let i = 0; i < 80; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = `hsl(${Math.random()*360},70%,60%)`;
+        c.style.animationDuration = 2 + Math.random() * 3 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+      }
+    }
+
+    typeEffect();
+  </script>
+
+</body>
+</html>
